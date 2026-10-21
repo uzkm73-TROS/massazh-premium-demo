@@ -86,6 +86,7 @@
   .gal { display: flex; flex-direction: column; justify-content: center; height: 100%; padding-top: 4.5rem; }
   .gal__rail { padding-inline: var(--v-gutter); align-items: flex-start; gap: clamp(1rem, 2.5vw, 2.5rem); }
   .gal__intro { flex: none; width: clamp(18rem, 28vw, 27rem); padding-top: clamp(.5rem, 4vh, 3rem); padding-right: var(--v-6); }
+  .demo-for { display: inline-block; margin-bottom: var(--v-4); padding: .55rem .95rem; border-radius: 12px; background: var(--v-accent); color: var(--v-accent-ink); font-size: var(--v-t-xs); font-weight: 500; line-height: 1.35; letter-spacing: .01em; }
   .gal__intro .v-label { display: block; margin-bottom: var(--v-5); }
   .gal__intro h1 { font-size: clamp(1.9rem, 1.1rem + 1.9vw, 2.7rem); line-height: 1.08; }
   .gal__intro p { margin-top: var(--v-5); color: var(--v-ink-soft); max-width: 30ch; text-wrap: pretty; }
@@ -269,6 +270,7 @@
         <div class="gal">
           <div class="gal__rail" data-v-pan="0.02">
             <div class="gal__intro" data-v-cue="0 1 0 0">
+              <div class="demo-for" data-stub="демо для заказчика">Демо для Екатерины - по заказу «Сайт по массажу»</div>
               <span class="v-label"><span class="only-touch">Кабинет массажа · </span>Массаж по записи</span>
               <h1 class="v-display nd nd--xl">Массаж в вашем городе по записи – цена до приезда</h1>
               <p>Пять видов приёма: под каждым время и цена. Приём строго по записи, без очереди в коридоре.</p>
