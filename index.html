@@ -239,6 +239,27 @@
   .zoom::backdrop { background: rgb(30 34 31 / .62); }
   .zoom img { max-width: min(92vw, 40rem); max-height: 88svh; width: auto; height: auto; border-radius: var(--v-radius); box-shadow: var(--v-e2); background: var(--v-surface); cursor: zoom-out; }
   .zoom__close { position: fixed; top: max(var(--v-4), env(safe-area-inset-top)); right: var(--v-gutter); width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--v-surface); color: var(--v-ink); box-shadow: var(--v-e1); font-size: 1.4rem; line-height: 1; display: grid; place-items: center; }
+
+  @media (pointer: coarse), (max-width: 760px) {
+    #raboty { height: auto; }
+    #raboty [data-v-stage] { position: static; height: auto; overflow: visible; }
+    #raboty .pointer { display: none; }
+    #raboty .gal { display: block; height: auto; padding-top: 0; }
+    #raboty .gal__rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      width: 100%;
+      gap: var(--v-6);
+      transform: none !important;
+    }
+    #raboty .gal__intro { width: auto; grid-column: 1 / -1; }
+    #raboty .work { width: 100%; min-width: 0; }
+    #raboty .work__cap { opacity: 1; }
+    #raboty .work__card img { height: auto; aspect-ratio: auto; }
+  }
+  @media (max-width: 760px) and (pointer: fine) {
+    #raboty .gal__rail { padding-top: 5rem; }
+  }
 </style>
 </head>
 <body>
@@ -495,22 +516,7 @@
       });
       return best;
     }
-    if (Vibe.coarse) {
-      var onScroll = function () {
-        var max = stage.scrollWidth - stage.clientWidth, x = stage.scrollLeft;
-        // текущая – карточка у точки снапа (левый край + отступ), а не у центра экрана:
-        // на планшете видны две карточки сразу, центр между ними неоднозначен
-        var r = stage.getBoundingClientRect();
-        var pad = parseFloat(getComputedStyle(stage).scrollPaddingInlineStart) || parseFloat(getComputedStyle(stage).scrollPaddingLeft) || 0;
-        var best = nearest(r.left + pad + works[0].getBoundingClientRect().width / 2);
-        if (x < 4) best = 0;
-        if (max - x < 4) best = works.length - 1;
-        set(best, max > 0 ? x / max : 0);
-      };
-      stage.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      onScroll();
-    } else {
+    if (!Vibe.coarse) {
       var live = false, lastP = -1;
       var tick = function () {
         var p = parseFloat(getComputedStyle(act).getPropertyValue('--v-p')) || 0;
